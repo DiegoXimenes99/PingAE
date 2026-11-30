@@ -1,0 +1,34 @@
+/* Mantém o foco visível no campo de ocorrência. */
+.occurrence-input-wrap input:focus-visible{outline:0!important;box-shadow:none!important}
+.occurrence-input-wrap:focus-within{outline:none;box-shadow:none}
+
+.ping-color-fieldset{display:grid;gap:9px;min-width:0;margin:14px 0 12px;padding:11px 12px 12px;border:1px solid #e1ddd3;border-radius:12px;background:#f9f7f1}
+.ping-color-fieldset legend{padding:0 5px;color:#34342e;font-size:11px;font-weight:800}
+.ping-color-options{display:flex;flex-wrap:wrap;gap:10px}
+.ping-color-options button{display:grid;place-items:center;width:36px;height:36px;padding:3px;border:2px solid transparent;border-radius:50%;background:transparent;cursor:pointer}
+.ping-color-options button.ping-color-selected{border-color:#242620;box-shadow:0 0 0 2px #fffdf8 inset}
+.ping-color-options button>span{display:grid;place-items:center;width:26px;height:26px;border:2px solid rgba(255,255,255,.9);border-radius:50%;color:white;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.ping-color-options button:focus-visible{outline:none!important;box-shadow:none!important;filter:brightness(.9)}
+.ping-color-fieldset>small{color:#777268;font-size:10px;line-height:1.4}
+
+.ping-marker.ping-user-colored{background:var(--ping-color)!important}
+.ping-category-icon.ping-card-user-colored{background:var(--ping-color)!important;color:#fff!important}
+.ping-cluster-wrap{border:0;background:transparent}
+.ping-cluster{display:grid;place-items:center;width:48px;height:48px;border:3px solid #fffdf8;border-radius:50%;background:var(--cluster-color,#267a57);color:#fff;font:800 14px/1 Manrope,sans-serif;box-shadow:0 5px 17px rgba(29,33,28,.3),0 0 0 2px rgba(23,25,22,.15);transition:transform .16s ease}
+.ping-cluster-wrap:hover .ping-cluster{transform:scale(1.12)}
+.ping-cluster>span{display:grid;place-items:center;min-width:22px;min-height:22px;padding:0 3px;border-radius:20px;background:rgba(0,0,0,.16)}
+.ping-map-tooltip{padding:8px 10px!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:9px!important;background:#20241f!important;color:#fffdf8!important;box-shadow:0 6px 20px rgba(0,0,0,.2)!important;font:500 11px/1.45 'DM Sans',sans-serif!important}
+.ping-map-tooltip:before{border-top-color:#20241f!important}
+.ping-map-tooltip strong{font-weight:800}
+.ping-cluster-popup .leaflet-popup-content-wrapper{border:1px solid #e4dfd4;border-radius:14px;background:#fffdf8;box-shadow:0 10px 28px rgba(28,30,25,.2)}
+.ping-cluster-popup .leaflet-popup-content{width:min(270px,calc(100vw - 76px))!important;margin:11px}
+.ping-cluster-list{display:grid;gap:7px;max-height:260px;overflow-y:auto}
+.ping-cluster-list>strong{padding:2px 3px 5px;color:#34342e;font:800 12px Manrope,sans-serif}
+.ping-cluster-list>button{display:flex;align-items:center;gap:9px;min-width:0;padding:8px;border:1px solid #ebe7de;border-radius:9px;background:#fff;color:#24251f;text-align:left;cursor:pointer}
+.ping-cluster-list>button:hover{border-color:#c8d2c4;background:#f4f6f0}
+.ping-cluster-list>button>i{width:12px;height:12px;flex:none;border-radius:50%;box-shadow:0 0 0 2px white,0 0 0 3px #d6d2c8}
+.ping-cluster-list>button>span{display:grid;gap:2px;min-width:0}
+.ping-cluster-list b,.ping-cluster-list small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ping-cluster-list b{font-size:11px}
+.ping-cluster-list small{color:#777268;font-size:10px}
+@media(max-width:480px){.ping-color-fieldset{margin-top:11px}.ping-color-options{gap:6px}.ping-color-options button{width:34px;height:34px}}

@@ -1,0 +1,104 @@
+@media (hover: hover) {
+  button:not(:disabled):hover {
+    color: #111110 !important;
+    background-color: #f4f1e9 !important;
+  }
+
+  button.create-ping-button:not(:disabled):hover,
+  .bottom-nav button.nav-create:not(:disabled):hover {
+    color: #f4f1e9 !important;
+    background-color: #080808 !important;
+  }
+}
+
+.create-ping-button,
+.bottom-nav .nav-create {
+  background-color: #080808 !important;
+}
+
+.create-ping-button {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+@media (hover: hover) {
+  button.create-ping-button:not(:disabled):hover {
+    color: #f4f1e9 !important;
+    background-color: #080808 !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24) !important;
+    transform: translateY(-2px);
+  }
+}
+
+.ping-list {
+  padding: 4px 5px 8px !important;
+}
+
+.ping-card .ping-main:not(:disabled):hover {
+  color: inherit !important;
+  background-color: transparent !important;
+}
+
+.category-filters button:not(:disabled):hover {
+  color: #111110 !important;
+  background-color: #f4f1e9 !important;
+  border-color: #171715;
+  box-shadow: none !important;
+}
+
+.category-filters {
+  padding-right: 9px !important;
+  padding-left: 9px !important;
+  scroll-padding-inline: 9px;
+}
+
+.category-filters::after {
+  content: '';
+  flex: 0 0 9px;
+}
+
+@media (min-width: 681px) {
+  .category-filters {
+    gap: 5px !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .category-filters button {
+    padding-right: 9px !important;
+    padding-left: 9px !important;
+    font-size: 11px !important;
+  }
+
+  .category-filters::after {
+    display: none;
+  }
+}
+
+.category-filters .filter-active:not(:disabled):hover {
+  color: #f5f1e8 !important;
+  background-color: #171715 !important;
+  border-color: #171715;
+}
+
+.ping-card:hover {
+  box-shadow: none !important;
+}
+
+.ping-card.is-selected:hover {
+  border: 2px solid #171715 !important;
+  box-shadow: none !important;
+}
+
+.ping-actions button[aria-label="Confirmar ping"]:not(:disabled),
+.detail-vote-row .vote-confirm:not(:disabled) {
+  color: #fff !important;
+  background-color: #3f704f !important;
+  border-color: #3f704f !important;
+}
+
+.ping-actions button[aria-label="Confirmar ping"]:not(:disabled):hover,
+.detail-vote-row .vote-confirm:not(:disabled):hover {
+  color: #f5f1e8 !important;
+  background-color: #111110 !important;
+  border-color: #111110 !important;
+}

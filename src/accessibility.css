@@ -1,0 +1,69 @@
+:root :focus,
+:root :focus-visible,
+:root :focus-within {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+:root .field-label input:focus,
+:root .field-label input:focus-visible,
+:root .password-field:focus-within {
+  border-color: #d9d3c7 !important;
+}
+
+:root .occurrence-input-wrap:focus-within,
+:root .tag-search:focus-within,
+:root .mobile-search-button:focus-within,
+:root .region-search:focus-within {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.login-notice {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 13px 15px;
+  border: 1px solid #ded8cb;
+  border-radius: 12px;
+  background: #f2f0e9;
+  color: #34322c;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.login-notice p {
+  margin: 0;
+}
+
+.login-notice-error {
+  border-color: #e4c9c3;
+  background: #fbf1ee;
+  color: #713b32;
+}
+
+.login-notice-success {
+  border-color: #c9d8c8;
+  background: #f0f5ee;
+  color: #35533c;
+}
+
+.login-notice button {
+  justify-self: start;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid currentColor;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-notice button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}

@@ -1,0 +1,16 @@
+.brand-logo-crop{position:relative;display:block;flex:none;overflow:hidden}
+.brand-logo-crop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+.gate-brand-logo{width:150px;height:82px}
+.top-brand-logo{width:70px;height:44px}
+.loading-brand-logo{width:min(260px,calc(100vw - 48px));height:140px;animation:logo-breathe 1.9s ease-in-out infinite;transform-origin:center}
+.auth-loading{gap:6px;overflow:hidden}
+.auth-loading p{margin:8px 0 0;color:#555148;font-size:15px;font-weight:600;letter-spacing:.15px}
+@keyframes logo-breathe{0%,100%{transform:scale(.97)}50%{transform:scale(1.035)}}
+@media(max-width:680px){
+  .gate-brand-logo{width:132px;height:72px}
+  .top-brand-logo{width:62px;height:42px}
+  .loading-brand-logo{width:min(235px,calc(100vw - 56px));height:127px}
+  .auth-loading p{font-size:14px}
+}
+@media(max-width:370px){.top-brand-logo{width:54px;height:38px}}
+@media(prefers-reduced-motion:reduce){.loading-brand-logo{animation:none;transform:none}}

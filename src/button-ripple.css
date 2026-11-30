@@ -1,0 +1,61 @@
+.button-ripple-host,
+.button-ripple-positioned { isolation: isolate; }
+.button-ripple-host { position: relative; }
+
+.button-ripple-host::before,
+.button-ripple-positioned::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%), currentColor, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.button-ripple-host::after,
+.button-ripple-positioned::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: circle(0 at var(--ripple-x, 50%) var(--ripple-y, 50%));
+}
+
+@media (hover: hover) {
+  .button-ripple-host:not(:disabled):hover::before,
+  .button-ripple-positioned:not(:disabled):hover::before { opacity: .045; }
+}
+
+.button-ripple-host:focus-visible::before,
+.button-ripple-positioned:focus-visible::before { opacity: .045; }
+
+.button-ripple-host.button-ripple-active::after,
+.button-ripple-positioned.button-ripple-active::after {
+  animation: button-ripple-spread 620ms cubic-bezier(.18,.72,.25,1) forwards;
+}
+
+@keyframes button-ripple-spread {
+  0% {
+    opacity: .14;
+    clip-path: circle(0 at var(--ripple-x) var(--ripple-y));
+  }
+  35% { opacity: .12; }
+  100% {
+    opacity: 0;
+    clip-path: circle(var(--ripple-radius) at var(--ripple-x) var(--ripple-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-ripple-host::before,
+  .button-ripple-positioned::before { transition: none; }
+  .button-ripple-host.button-ripple-active::after,
+  .button-ripple-positioned.button-ripple-active::after { animation: none; }
+}

@@ -1,0 +1,110 @@
+.ping-card {
+  margin-bottom: 10px;
+}
+
+.ping-main {
+  min-height: 0 !important;
+  padding: 12px 14px 7px !important;
+  gap: 13px;
+}
+
+.ping-category-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.ping-content {
+  min-width: 0;
+}
+
+.ping-location {
+  margin-top: 7px !important;
+}
+
+.ping-card-foot {
+  min-height: 50px;
+  padding: 2px 12px 10px 77px !important;
+  align-items: center;
+}
+
+.status-label {
+  display: inline-flex;
+  min-height: 34px;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px !important;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.status-label svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 2.4;
+}
+
+.status-label.status-text-pending {
+  color: #76500f !important;
+  border-color: #e3c17d;
+  background: #fff1d3;
+}
+
+.status-label.status-text-confirmed {
+  color: #205b39 !important;
+  border-color: #a9cbb0;
+  background: #e5f1e6;
+}
+
+.status-label.status-text-disputed {
+  color: #873e37 !important;
+  border-color: #d9aaa2;
+  background: #f8e9e5;
+}
+
+.status-label.status-text-expired {
+  color: #5f5d56 !important;
+  border-color: #d1cdc3;
+  background: #eeece6;
+}
+
+.status-mini {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.2;
+}
+
+:root.dark .status-label.status-text-pending {
+  color: #f5d38e !important;
+  border-color: #846a36;
+  background: #393020;
+}
+
+:root.dark .status-label.status-text-confirmed {
+  color: #c5dfbb !important;
+  border-color: #4a6e4d;
+  background: #29392b;
+}
+
+:root.dark .status-label.status-text-disputed {
+  color: #e7b8ad !important;
+  border-color: #754943;
+  background: #392b28;
+}
+
+:root.dark .status-label.status-text-expired {
+  color: #c0beb6 !important;
+  border-color: #4b4c45;
+  background: #292a27;
+}
+
+@media (max-width: 680px) {
+  .ping-card { margin-bottom: 8px; }
+  .ping-main { padding: 10px 10px 6px !important; gap: 9px; }
+  .ping-category-icon { width: 34px; height: 34px; }
+  .ping-card-foot { min-height: 43px; padding: 0 9px 8px 53px !important; }
+  .status-label { min-height: 30px; padding: 4px 8px; font-size: 12px !important; }
+  .status-label svg { width: 16px !important; height: 16px !important; }
+  .status-mini { width: 19px; height: 19px; }
+}

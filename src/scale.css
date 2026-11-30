@@ -1,0 +1,118 @@
+/* Ajustes de tamanho para facilitar a leitura no mapa. */
+@media (min-width:681px){
+  .map-topbar{top:20px;left:24px;right:24px;height:72px;padding:0 20px;gap:19px;border-radius:17px}
+  .top-brand{font-size:23px;gap:10px}.top-brand .brand-mark{height:33px;width:33px;border-radius:10px 10px 10px 4px}
+  .region-pill{min-width:190px;padding-left:18px;gap:10px}.region-pill small{font-size:9px}.region-pill strong{font-size:13px}
+  .map-search{height:47px;max-width:560px;padding:0 13px;gap:11px}.map-search input{font-size:14px}.map-search kbd{font-size:11px;padding:4px 7px}
+  .top-actions{gap:12px}.icon-button{height:44px;width:44px;border-radius:12px}.user-avatar{height:42px;width:42px;font-size:12px}
+  .ping-dock{left:24px;top:108px;bottom:24px;width:clamp(420px,21vw,510px);max-height:calc(100% - 132px);padding:0 18px 18px;border-radius:21px}
+  .dock-header{padding:23px 4px 16px}.dock-header .eyebrow{font-size:10px;letter-spacing:1.7px}.dock-header h1{font-size:27px;letter-spacing:-1px;margin:8px 0 7px}.dock-header h1>span{height:22px;min-width:24px;font-size:11px;vertical-align:4px}.dock-summary{font-size:12px;gap:7px}
+  .category-filters{gap:8px;padding:5px 0 15px}.category-filters button{font-size:12px;padding:8px 13px}
+  .ping-card{margin-bottom:11px;border-radius:14px}.ping-main{gap:13px;padding:15px 13px 12px}.ping-category-icon{width:38px;height:38px;border-radius:12px;font-size:21px}.ping-content{padding-top:1px}.ping-meta{font-size:11px;gap:6px}.ping-meta svg{width:14px;height:14px}.ping-content h3{font-size:14px;line-height:1.35;margin:7px 0 5px}.ping-content>p{font-size:12px;line-height:1.55;-webkit-line-clamp:3}.ping-location{font-size:10px;gap:6px;margin-top:9px}.ping-location svg{height:14px;width:14px}.status-mini{height:19px;width:19px}
+  .ping-card-foot{padding:0 12px 12px 64px}.status-label{font-size:10px;gap:5px}.status-label svg{height:15px;width:15px}.ping-actions{gap:4px}.ping-actions button{height:29px;border-radius:8px;gap:5px;padding:0 7px;font-size:11px}.ping-actions button svg{height:16px;width:16px}.reorder-buttons button{height:22px;width:22px}
+  .create-ping-button{height:52px;border-radius:12px;gap:10px;font-size:13px;margin-top:11px;padding:0 14px}.create-ping-button svg{height:21px;width:21px}.create-ping-button kbd{font-size:10px;padding:4px 6px}
+  .desktop-detail{right:24px;top:108px;bottom:24px;width:clamp(400px,18vw,465px);max-height:calc(100% - 132px)}
+  .detail-panel{border-radius:21px}.detail-header{height:64px;gap:12px;padding:0 17px}.detail-header span{font-size:10px;letter-spacing:1.6px}.detail-header button{height:36px;width:36px;border-radius:9px}.detail-header button svg{height:21px;width:21px}
+  .detail-scroll{padding:23px 21px 24px}.detail-category{gap:8px;padding:7px 10px;border-radius:8px;font-size:11px}.detail-panel h2{font-size:26px;line-height:1.25;letter-spacing:-.8px;margin:15px 0 10px}.detail-description{font-size:14px;line-height:1.65}
+  .detail-location{gap:12px;padding:16px 0;margin-top:15px}.detail-location svg{height:19px;width:19px}.detail-location strong{font-size:12px}.detail-location small{font-size:10px}
+  .validation-card{margin-top:18px;padding:16px;border-radius:14px}.validation-title{gap:8px}.validation-title svg{height:19px;width:19px}.validation-title strong{font-size:12px}.validation-title>span{font-size:10px;padding:5px 8px}.validation-meter{height:7px;margin:14px 0 9px}.validation-legend{font-size:10px}.validation-legend b{height:8px;width:8px}.validation-card>p{font-size:10px;line-height:1.6;margin-top:12px}
+  .detail-vote-row{gap:8px;margin-top:18px}.detail-vote-row>span{font-size:11px}.detail-vote-row button{height:38px;border-radius:9px;gap:6px;padding:0 10px;font-size:10px}.detail-vote-row button svg{height:17px;width:17px}
+  .conversation-head{margin:25px 0 15px}.conversation-head>div{gap:9px}.conversation-head svg{height:20px;width:20px}.conversation-head strong{font-size:13px}.conversation-head>span{font-size:10px;padding:5px 8px}.comment-list{gap:15px}.comment{gap:11px}.comment-avatar{height:32px;width:32px;font-size:9px}.comment-author strong{font-size:10px}.comment-author small{font-size:9px}.comment p{font-size:11px;line-height:1.6;margin-top:5px}.empty-comments{font-size:11px;padding:13px}
+  .comment-composer{height:64px;gap:10px;padding:0 16px}.comment-composer input{height:42px;border-radius:10px;padding:0 12px;font-size:11px}.comment-composer button{height:40px;width:40px;border-radius:10px}.comment-composer button svg{height:19px;width:19px}
+  .map-tools{right:24px;gap:10px}.map-tools button{height:49px;width:49px;border-radius:13px}.map-tools svg{height:22px;width:22px}
+  .leaflet-bottom.leaflet-right{right:24px;bottom:24px}.leaflet-control-zoom{border-radius:12px!important}.leaflet-control-zoom a{height:44px!important;width:44px!important;line-height:44px!important;font-size:24px!important}
+  .map-credit{right:8px;bottom:5px;font-size:10px;padding:3px 6px}.toast-stack{top:106px;right:24px}.toast-item{min-height:54px;gap:12px;padding:0 14px;border-radius:13px;font-size:13px}.toast-item>span{height:28px;width:28px;border-radius:9px}.toast-item button{padding:6px}.pick-location-banner{top:108px;padding:14px 18px;border-radius:13px;font-size:13px}
+  .new-ping-modal{width:min(520px,100%);padding:34px;border-radius:22px}.modal-icon{height:48px;width:48px;border-radius:15px}.new-ping-modal .eyebrow{font-size:10px}.new-ping-modal h2{font-size:28px}.new-ping-modal>p:not(.eyebrow){font-size:13px}.new-ping-modal label{font-size:13px;gap:8px;margin:15px 0}.new-ping-modal select,.new-ping-modal input{height:46px;font-size:13px}.new-ping-modal textarea{font-size:13px;padding:12px}.location-choice{height:47px;font-size:12px;padding:0 13px}.new-ping-modal .email-login{height:50px;font-size:13px}.new-ping-modal>.modal-footnote{font-size:10px}
+}
+
+/* Aumenta o espaço e a leitura da conversa da comunidade. */
+@media (min-width:681px){
+  .desktop-detail{width:clamp(470px,25vw,560px)}
+  .conversation-head{margin:28px 0 17px}
+  .conversation-head svg{height:22px;width:22px}
+  .conversation-head strong{font-size:15px}
+  .conversation-head>span{font-size:12px;padding:6px 9px}
+  .comment-list{gap:18px}
+  .comment{gap:12px}
+  .comment-avatar{height:38px;width:38px;font-size:11px}
+  .comment-author strong{font-size:12px}
+  .comment-author small{font-size:10px}
+  .comment p{font-size:14px;line-height:1.65;margin-top:6px}
+  .empty-comments{font-size:13px;line-height:1.6;padding:15px}
+  .comment-composer{height:76px;gap:12px;padding:0 18px}
+  .comment-composer input{height:50px;border-radius:12px;padding:0 14px;font-size:14px}
+  .comment-composer button{height:46px;width:46px;border-radius:12px}
+  .comment-composer button svg{height:21px;width:21px}
+}
+@media (min-width:1800px){.desktop-detail{width:560px}}
+@media (max-width:680px){
+  .mobile-detail{height:min(90vh,900px)}
+  .mobile-detail .detail-scroll{padding-bottom:28px}
+  .mobile-detail .conversation-head{margin:23px 0 14px}
+  .mobile-detail .conversation-head strong{font-size:13px}
+  .mobile-detail .comment-list{gap:16px}
+  .mobile-detail .comment-avatar{height:34px;width:34px;font-size:10px}
+  .mobile-detail .comment-author strong{font-size:11px}
+  .mobile-detail .comment-author small{font-size:9px}
+  .mobile-detail .comment p{font-size:13px;line-height:1.6}
+  .mobile-detail .empty-comments{font-size:12px;padding:13px}
+  .mobile-detail .comment-composer{height:68px;padding:0 15px}
+  .mobile-detail .comment-composer input{height:46px;font-size:13px}
+  .mobile-detail .comment-composer button{height:42px;width:42px}
+}
+
+@media (min-width:1800px){
+  .ping-dock{width:510px}.desktop-detail{width:465px}.map-topbar{height:76px}.ping-content h3{font-size:15px}.ping-content>p{font-size:13px}.detail-panel h2{font-size:28px}
+}
+
+@media (max-width:680px){
+  .map-topbar{top:11px;height:56px;left:10px;right:10px;padding:0 13px;gap:10px;border-radius:14px}.top-brand{font-size:20px;gap:8px}.top-brand .brand-mark{width:29px;height:29px}.region-pill{gap:7px}.region-pill small{font-size:7px}.region-pill strong{font-size:11px;max-width:112px}.top-actions{gap:7px}.icon-button{height:35px;width:35px}.user-avatar{height:33px;width:33px;font-size:10px}
+  .mobile-search-button{top:75px;left:12px;right:12px;height:48px;padding:0 13px;gap:11px;border-radius:12px}.mobile-search-button span{font-size:12px}.mobile-search-button svg{height:19px;width:19px}
+  .map-tools{right:12px;bottom:calc(56vh + 88px);gap:7px}.map-tools button{width:42px;height:42px;border-radius:11px}.map-tools svg{width:20px;height:20px}
+  .ping-dock{height:min(56vh,520px);max-height:calc(100% - 145px);padding:0 15px calc(78px + env(safe-area-inset-bottom));border-radius:21px 21px 0 0}.dock-grab{height:23px}.dock-grab span{height:5px;width:40px}.dock-header{padding:4px 2px 11px}.dock-header .eyebrow{font-size:8px;letter-spacing:1.4px}.dock-header h1{font-size:21px;letter-spacing:-.6px;margin:6px 0 5px}.dock-header h1>span{height:20px;min-width:23px;font-size:10px}.dock-summary{font-size:10px;gap:6px}.dock-summary svg{height:16px;width:16px}.dock-filter{width:36px;height:36px;border-radius:9px}.dock-filter svg{height:19px;width:19px}
+  .category-filters{gap:6px;padding:4px 0 11px}.category-filters button{font-size:10px;padding:8px 12px}.ping-card{margin-bottom:9px;border-radius:13px}.ping-main{gap:10px;padding:12px 11px 9px}.ping-category-icon{width:32px;height:32px;border-radius:10px;font-size:18px}.ping-meta{font-size:9px;gap:5px}.ping-meta svg{width:13px;height:13px}.ping-content h3{font-size:12px;line-height:1.35;margin:6px 0 4px}.ping-content>p{font-size:10px;line-height:1.5;-webkit-line-clamp:2}.ping-location{font-size:9px;margin-top:6px;gap:5px}.ping-location svg{height:13px;width:13px}.status-mini{height:17px;width:17px}.ping-card-foot{padding:0 10px 9px 53px}.status-label{font-size:9px}.status-label svg{height:14px;width:14px}.ping-actions{gap:3px}.ping-actions button{height:26px;padding:0 6px;font-size:10px;gap:4px}.ping-actions button svg{width:15px;height:15px}.reorder-buttons button{height:20px;width:20px}
+  .create-ping-button{height:44px;font-size:11px;gap:9px;border-radius:10px;margin-top:8px}.create-ping-button svg{height:19px;width:19px}.create-ping-button kbd{font-size:9px}
+  .bottom-nav{height:calc(68px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}.bottom-nav>button{height:56px;gap:5px}.bottom-nav>button span{font-size:9px}.bottom-nav>button svg{height:22px;width:22px}.bottom-nav .nav-create{height:48px;width:48px;border-radius:16px}.bottom-nav .nav-create svg{height:25px;width:25px}
+  .dock-collapsed{height:77px;padding-bottom:calc(69px + env(safe-area-inset-bottom))}.map-credit{bottom:calc(72px + env(safe-area-inset-bottom));font-size:8px}.leaflet-bottom.leaflet-right{right:12px;bottom:calc(56vh + 18px)}.leaflet-control-zoom a{height:40px!important;width:40px!important;line-height:40px!important;font-size:23px!important}
+  .mobile-detail{height:min(82vh,760px);padding-bottom:calc(68px + env(safe-area-inset-bottom))}.mobile-detail .detail-header{height:52px;padding:0 15px}.mobile-detail .detail-header span{font-size:9px}.mobile-detail .detail-header button{height:34px;width:34px}.mobile-detail .detail-scroll{padding:17px 17px 24px}.mobile-detail .detail-category{font-size:10px;padding:6px 9px}.mobile-detail .detail-panel h2{font-size:22px;line-height:1.28;margin:13px 0 8px}.mobile-detail .detail-description{font-size:12px;line-height:1.6}.mobile-detail .detail-location{padding:14px 0;margin-top:13px;gap:10px}.mobile-detail .detail-location strong{font-size:11px}.mobile-detail .detail-location small{font-size:9px}.mobile-detail .validation-card{margin-top:13px;padding:12px;border-radius:12px}.mobile-detail .validation-title strong{font-size:10px}.mobile-detail .validation-title>span{font-size:9px}.mobile-detail .validation-legend{font-size:9px}.mobile-detail .validation-card>p{font-size:9px}.mobile-detail .detail-vote-row{gap:6px;margin-top:15px}.mobile-detail .detail-vote-row>span{font-size:9px}.mobile-detail .detail-vote-row button{height:34px;font-size:9px;padding:0 8px}.mobile-detail .conversation-head{margin:20px 0 12px}.mobile-detail .conversation-head strong{font-size:11px}.mobile-detail .comment-list{gap:13px}.mobile-detail .comment-avatar{height:29px;width:29px;font-size:8px}.mobile-detail .comment-author strong{font-size:9px}.mobile-detail .comment-author small{font-size:8px}.mobile-detail .comment p{font-size:10px;line-height:1.55}.mobile-detail .comment-composer{height:58px;padding:0 13px}.mobile-detail .comment-composer input{height:39px;font-size:10px}.mobile-detail .comment-composer button{height:36px;width:36px}
+  .gate-card{padding:29px 22px 23px}.gate-card h1{font-size:38px;letter-spacing:-1.9px}.gate-intro{font-size:12px;line-height:1.6}.region-search{height:48px}.region-search input{font-size:13px}.region-option{height:50px;gap:11px}.region-pin{width:32px;height:32px}.region-copy strong{font-size:12px}.region-copy small{font-size:10px}.privacy-note{font-size:9px}.continue-button{height:48px;font-size:13px}
+  .login-headline h1{font-size:clamp(45px,11.5vw,62px)}.login-headline>p:last-child{font-size:14px}.login-card{padding:23px 20px 20px}.login-card h2{font-size:23px}.login-card-head>p:last-child{font-size:12px}.field-label{font-size:12px}.field-label input,.password-field{height:45px;font-size:13px}.email-login{height:48px;font-size:13px}.modal-footnote{font-size:9px}
+  .toast-item{min-height:44px;font-size:10px;padding:0 10px}.pick-location-banner{top:130px;font-size:10px;padding:10px}
+}
+
+
+/* Ajustes adicionais na conversa da comunidade. */
+@media (min-width:681px){
+  .desktop-detail{width:clamp(470px,25vw,560px)}
+  .conversation-head{margin:28px 0 17px}
+  .conversation-head svg{height:22px;width:22px}
+  .conversation-head strong{font-size:15px}
+  .conversation-head>span{font-size:12px;padding:6px 9px}
+  .comment-list{gap:18px}
+  .comment{gap:12px}
+  .comment-avatar{height:38px;width:38px;font-size:11px}
+  .comment-author strong{font-size:12px}
+  .comment-author small{font-size:10px}
+  .comment p{font-size:14px;line-height:1.65;margin-top:6px}
+  .empty-comments{font-size:13px;line-height:1.6;padding:15px}
+  .comment-composer{height:76px;gap:12px;padding:0 18px}
+  .comment-composer input{height:50px;border-radius:12px;padding:0 14px;font-size:14px}
+  .comment-composer button{height:46px;width:46px;border-radius:12px}
+  .comment-composer button svg{height:21px;width:21px}
+}
+@media (min-width:1800px){.desktop-detail{width:560px}}
+@media (max-width:680px){
+  .mobile-detail{height:min(90vh,900px)}
+  .mobile-detail .detail-scroll{padding-bottom:28px}
+  .mobile-detail .conversation-head{margin:23px 0 14px}
+  .mobile-detail .conversation-head strong{font-size:13px}
+  .mobile-detail .comment-list{gap:16px}
+  .mobile-detail .comment-avatar{height:34px;width:34px;font-size:10px}
+  .mobile-detail .comment-author strong{font-size:11px}
+  .mobile-detail .comment-author small{font-size:9px}
+  .mobile-detail .comment p{font-size:13px;line-height:1.6}
+  .mobile-detail .empty-comments{font-size:12px;padding:13px}
+  .mobile-detail .comment-composer{height:68px;padding:0 15px}
+  .mobile-detail .comment-composer input{height:46px;font-size:13px}
+  .mobile-detail .comment-composer button{height:42px;width:42px}
+}

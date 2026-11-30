@@ -1,0 +1,71 @@
+.confirm-actions .hold-to-confirm {
+  --hold-progress: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 148px;
+  color: #fffdf7;
+  background: #963f34;
+  border-color: #963f34;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.confirm-actions .hold-to-confirm:hover {
+  background: #963f34;
+  transform: none;
+}
+
+.hold-to-confirm-fill {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #67251e;
+  transform: scaleX(var(--hold-progress));
+  transform-origin: left center;
+  transition: transform 70ms linear;
+  pointer-events: none;
+}
+
+.hold-to-confirm-label {
+  position: relative;
+  pointer-events: none;
+}
+
+.hold-to-confirm-label-filled {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  clip-path: inset(0 calc(100% - var(--hold-percent)) 0 0);
+  white-space: nowrap;
+}
+
+.confirm-actions .hold-to-confirm:focus-visible {
+  outline: 3px solid #9b4235;
+  outline-offset: 3px;
+}
+
+.confirm-actions .hold-to-confirm.is-complete {
+  cursor: wait;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hold-to-confirm-fill {
+    transition: none;
+  }
+}

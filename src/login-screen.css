@@ -1,0 +1,97 @@
+.login-layout {
+  grid-template-columns: minmax(0, 1fr) 410px;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.login-story {
+  display: grid;
+  grid-template-rows: auto;
+  align-self: stretch;
+  align-content: center;
+  justify-items: center;
+  gap: 0;
+}
+
+.login-headline {
+  align-self: center;
+  width: 100%;
+  margin: 0;
+}
+
+.login-card {
+  align-self: center;
+}
+
+.login-card-brand-logo {
+  width: 84px;
+  height: 54px;
+  margin: 0 auto 15px;
+}
+
+.login-headline h1 em {
+  padding: 0.02em 0.13em 0.08em;
+  border-radius: 0.08em;
+  background: #171715;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: #fff;
+}
+
+.login-card .email-login,
+.login-card .email-login:hover {
+  color: #f5f1e8 !important;
+  background: #111110;
+}
+
+.login-card .email-login:hover {
+  color: #111110 !important;
+  background: #f4f1e9;
+  border: 1px solid #111110;
+}
+
+.login-card .forgot-password,
+.login-card .auth-mode-toggle,
+.login-card .forgot-password:hover,
+.login-card .auth-mode-toggle:hover {
+  color: #23221e !important;
+  background: transparent !important;
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .login-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+    gap: clamp(24px, 4vw, 35px);
+  }
+
+  .login-headline h1 {
+    font-size: clamp(44px, 6.5vw, 59px);
+  }
+}
+
+@media (max-width: 680px) {
+  .login-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: stretch;
+  }
+
+  .login-story {
+    display: contents;
+  }
+
+  .login-headline {
+    align-self: auto;
+    margin: clamp(36px, 9vh, 70px) 0 23px;
+  }
+
+  .login-card {
+    align-self: stretch;
+  }
+
+  .login-card-brand-logo {
+    width: 72px;
+    height: 47px;
+    margin-bottom: 10px;
+  }
+}

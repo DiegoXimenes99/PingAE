@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.expo/
+mobile/.claude/settings.json
+/mobile/
+/Roteiro-video-PingAE.md
+.DS_Store

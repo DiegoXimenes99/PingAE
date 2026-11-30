@@ -1,0 +1,66 @@
+.community-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  padding: 2px;
+  border: 1px solid rgba(23, 23, 21, 0.26);
+  border-radius: 50%;
+  background: linear-gradient(145deg, hsl(var(--avatar-hue) 24% 83%), hsl(calc(var(--avatar-hue) + 20) 28% 66%));
+  color: #171715;
+  box-shadow: none;
+  vertical-align: middle;
+}
+
+.avatar-squircle {
+  border-radius: 29%;
+}
+
+.avatar-xs { width: 26px; height: 26px; font-size: 9px; }
+.avatar-sm { width: 34px; height: 34px; font-size: 11px; }
+.avatar-md { width: 42px; height: 42px; font-size: 13px; }
+.avatar-lg { width: 58px; height: 58px; font-size: 18px; }
+.avatar-xl { width: 70px; height: 70px; font-size: 21px; }
+
+.community-avatar-initials {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border: 1px solid rgba(255, 253, 247, 0.76);
+  border-radius: inherit;
+  background: linear-gradient(150deg, rgba(255, 253, 247, 0.76), rgba(255, 253, 247, 0.16));
+  font: 800 1em/1 Manrope, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.community-avatar-presence {
+  position: absolute;
+  right: -2px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fffdf7;
+  border-radius: 50%;
+  background: #4b7652;
+  box-shadow: none;
+  animation: avatar-presence-pulse 2.2s ease-out infinite;
+}
+
+.user-avatar:hover .community-avatar {
+  transform: translateY(-1px) scale(1.04);
+}
+
+.user-avatar .community-avatar {
+  transition: transform 160ms ease;
+}
+
+@keyframes avatar-presence-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.68; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-avatar-presence { animation: none; }
+  .user-avatar .community-avatar { transition: none; }
+}

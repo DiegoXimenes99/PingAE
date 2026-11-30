@@ -1,0 +1,2 @@
+.map-backdrop{position:absolute;z-index:-2;inset:0;opacity:.48;pointer-events:none;overflow:hidden}.map-backdrop .leaflet-container{height:100%;width:100%;pointer-events:none}.login-map-art,.gate-map-art{opacity:.35}.login-footer a,.gate-coordinates a{color:inherit;text-decoration:none}.login-footer a:hover,.gate-coordinates a:hover{text-decoration:underline}
+@media(max-width:680px){.map-backdrop{opacity:.34}.login-footer{gap:8px}.login-footer a{display:none}}
