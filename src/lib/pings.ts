@@ -69,12 +69,15 @@ export async function loadPings(): Promise<Ping[]> {
     const count = countById.get(row.id) ?? { up: 0, down: 0 }
     const indefinite = row.category === 'dangerous_place'
     const expired = !indefinite && row.expires_at !== null && new Date(row.expires_at).getTime() <= Date.now()
+    // Local perigoso não expira automaticamente. Ignore também um status
+    // `expired` legado vindo do banco para manter esses pings ativos no site.
+    const dbStatus = indefinite && row.status === 'expired' ? 'pending' : row.status
     const needsConfirmation = (row.category === 'dangerous_place' || isPersistentIncident(row.incident_type)) && !expired && Date.now() - new Date(row.last_reported_at).getTime() >= 7 * 24 * 60 * 60 * 1000
     return {
       id: row.id, category: categoryFromDb[row.category], incidentType: row.incident_type, incidentLabel: row.incident_label, color: row.color ?? DEFAULT_PING_COLOR, title: row.title, description: row.description,
       neighborhood: 'Ocorrência', place: row.area_geometry ? `Área marcada · ${row.latitude.toFixed(3)}, ${row.longitude.toFixed(3)}` : `Local marcado · ${row.latitude.toFixed(3)}, ${row.longitude.toFixed(3)}`,
       time: timeLabel(row.last_reported_at), coordinates: [row.latitude, row.longitude], areaCoordinates: row.area_geometry?.coordinates?.[0]?.map(([longitude, latitude]: [number, number]) => [latitude, longitude]), upvotes: count.up, downvotes: count.down,
-      status: expired ? 'Expirado' : statusFromDb[row.status] ?? 'Em análise', comments: commentsById.get(row.id) ?? [], myVote: voteById.get(row.id), isMine: authoredPingIds.has(row.id), reportCount: row.report_count ?? 1, validationParticipants: row.validation_participants ?? 0, validationSupport: row.validation_support ?? 0, validationChallenges: row.validation_challenges ?? 0, lastReportedAt: row.last_reported_at, expiresAt: indefinite ? null : row.expires_at, needsConfirmation, createdAt: row.created_at,
+      status: expired ? 'Expirado' : statusFromDb[dbStatus] ?? 'Em análise', comments: commentsById.get(row.id) ?? [], myVote: voteById.get(row.id), isMine: authoredPingIds.has(row.id), reportCount: row.report_count ?? 1, validationParticipants: row.validation_participants ?? 0, validationSupport: row.validation_support ?? 0, validationChallenges: row.validation_challenges ?? 0, lastReportedAt: row.last_reported_at, expiresAt: indefinite ? null : row.expires_at, needsConfirmation, createdAt: row.created_at,
     }
   })
 }
