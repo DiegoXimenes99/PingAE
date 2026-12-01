@@ -1364,6 +1364,32 @@ grant execute on function public.moderate_ping(uuid, public.ping_status, text) t
 -- update public.profiles p set role = 'user'::public.app_role
 -- from auth.users u where p.id = u.id and lower(u.email) = lower('admin-email@example.com');
 
+-- Etapa 014: administradores podem excluir qualquer ping. Pings pendentes
+-- são removidos ao expirar; pings confirmados/contestados permanecem no histórico.
+drop policy if exists "author deletes own ping" on public.pings;
+drop policy if exists "authors and admins delete pings" on public.pings;
+create policy "authors and admins delete pings" on public.pings for delete to authenticated
+using (author_id = (select auth.uid()) or (select public.is_admin()));
+
+create or replace function public.purge_expired_unvalidated_pings()
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_deleted integer;
+begin
+  delete from public.pings
+  where status = 'pending'::public.ping_status
+    and expires_at <= now();
+  get diagnostics v_deleted = row_count;
+  return v_deleted;
+end;
+$$;
+revoke all on function public.purge_expired_unvalidated_pings() from public, anon;
+grant execute on function public.purge_expired_unvalidated_pings() to authenticated;
+
 -- Etapa 013: novos tipos de ocorrência e cores escolhidas por quem cria o ping.
 
 

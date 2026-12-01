@@ -68,6 +68,7 @@ const friendlyError = (error: unknown) => {
 
 function AppContent() {
   const [session, setSession] = useState<Session | null>(null)
+  const [isAdmin, setIsAdmin] = useState(false)
   const [authReady, setAuthReady] = useState(false)
   const [tab, setTab] = useState<Tab>('map')
   const [pings, setPings] = useState<Ping[]>([])
@@ -131,7 +132,10 @@ function AppContent() {
   }, [])
 
   useEffect(() => {
+    if (!session) { setIsAdmin(false); return }
     if (!session || !supabase) return
+    setIsAdmin(false)
+    supabase.rpc('my_app_role').then(({ data }) => setIsAdmin(data === 'admin'))
     refreshPings()
     supabase.rpc('my_profile_summary').then(({ data }) => {
       if (data?.display_name) setProfileName(data.display_name)
@@ -169,6 +173,8 @@ function AppContent() {
     if (!supabase) return false
     setRefreshing(true)
     try {
+      const { error: purgeError } = await supabase.rpc('purge_expired_unvalidated_pings')
+      if (purgeError && purgeError.code !== 'PGRST202' && purgeError.code !== '42883') throw purgeError
       const [pingResult, countResult, voteResult] = await Promise.all([
         supabase.from('pings').select('id,category,incident_type,incident_label,description,latitude,longitude,area_geometry,color,status,created_at,last_reported_at,expires_at').order('created_at', { ascending: false }).limit(500),
         supabase.from('ping_vote_counts').select('ping_id,confirmations,challenges'),
@@ -288,6 +294,20 @@ function AppContent() {
     setCommentText('')
     const { data } = await supabase.from('ping_comments').select('id,body,created_at').eq('ping_id', selected.id).order('created_at', { ascending: true }).limit(100)
     setComments(data ?? [])
+  }
+
+  async function deleteSelectedPing() {
+    if (!supabase || !selected || !isAdmin) return
+    Alert.alert('Excluir ping?', 'Esta ação remove o ping e os dados associados, inclusive do histórico. Não pode ser desfeita.', [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Excluir', style: 'destructive', onPress: async () => {
+        const { error } = await supabase.from('pings').delete().eq('id', selected.id)
+        if (error) { Alert.alert('Não foi possível excluir', friendlyError(error)); return }
+        setPings((items) => items.filter((item) => item.id !== selected.id))
+        setSelected(null)
+        pushToast({ title: 'Ping excluído', body: 'O registro foi removido.' })
+      } },
+    ])
   }
 
   async function startCreate() {
@@ -435,6 +455,7 @@ function AppContent() {
           {selected && <><View style={styles.detailTop}><View style={[styles.detailIcon, { backgroundColor: `${selected.color}20` }]}><MaterialCommunityIcons name="map-marker-alert-outline" size={23} color={selected.color} /></View><View style={styles.detailHeading}><Text style={[styles.eyebrow, detailStyles.eyebrow]}>{categoryLabel(selected.category)} · {selected.incident_label}</Text><Text style={[styles.detailTitle, { color: '#FFFFFF' }]}>{selected.incident_label}</Text></View><SoftPressable onPress={() => setSelected(null)} accessibilityLabel="Fechar ping" style={[styles.detailCloseButton, detailStyles.closeButton]}><MaterialCommunityIcons name="close" size={23} color="#FFFFFF" /></SoftPressable></View>
             {!!selected.description && <Text style={[styles.detailDescription, detailStyles.body]}>{selected.description}</Text>}
             <View style={[styles.statusCard, detailStyles.statusCard]}><View style={styles.statusHeader}><Text style={[styles.fieldLabel, detailStyles.fieldLabel]}>Validação da comunidade</Text><StatusBadge accent label={selected.status === 'verified' ? 'Confirmado' : new Date(selected.expires_at).getTime() <= Date.now() ? 'Histórico' : 'Em análise'} live={selected.status !== 'verified' && new Date(selected.expires_at).getTime() > Date.now()} /></View><Text style={[styles.statusHint, detailStyles.body]}>Novos relatos e avaliações de contas diferentes ajudam a definir o status. Um voto sozinho não comprova o acontecimento.</Text></View>
+            {isAdmin && <SoftPressable accessibilityRole="button" onPress={deleteSelectedPing} style={[styles.primaryButton, { marginTop: 14, backgroundColor: '#8F352E' }]}><MaterialCommunityIcons name="delete-outline" size={19} color="#FFFFFF" /><Text style={styles.primaryButtonText}>Excluir ping (admin)</Text></SoftPressable>}
             <Text style={[styles.voteTitle, detailStyles.voteTitle]}>Você viu isso por aí?</Text><View style={styles.voteRow}><SoftPressable accessibilityRole="button" accessibilityState={{ selected: selected.myVote === 1 }} onPress={() => vote(selected, 1)} style={[styles.voteButton, styles.upVote, detailStyles.voteButton, selected.myVote === 1 && detailStyles.voteSelected]}><MaterialCommunityIcons name={selected.myVote === 1 ? 'thumb-up' : 'thumb-up-outline'} size={20} color="#FFFFFF" /><Text style={styles.voteButtonText}>Confirmar</Text><CountBadge value={selected.upvotes} /></SoftPressable><SoftPressable accessibilityRole="button" accessibilityState={{ selected: selected.myVote === -1 }} onPress={() => vote(selected, -1)} style={[styles.voteButton, styles.downVote, detailStyles.voteButton, selected.myVote === -1 && detailStyles.voteSelected]}><MaterialCommunityIcons name={selected.myVote === -1 ? 'thumb-down' : 'thumb-down-outline'} size={20} color="#FFFFFF" /><Text style={styles.voteButtonText}>Contestar</Text><CountBadge value={selected.downvotes} /></SoftPressable></View>
             <Text style={[styles.voteTitle, detailStyles.voteTitle]}>Conversa da comunidade</Text>{comments.map((comment) => <View key={comment.id} style={[styles.comment, detailStyles.comment]}><Text style={[styles.commentAuthor, detailStyles.commentAuthor]}>Comunidade · {new Date(comment.created_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</Text><Text style={[styles.commentBody, detailStyles.commentBody]}>{comment.body}</Text></View>)}
             <View style={styles.commentForm}><TextInput value={commentText} onChangeText={setCommentText} maxLength={1500} placeholder="Escreva uma informação útil" placeholderTextColor="#999999" style={[styles.commentInput, detailStyles.commentInput]} /><SoftPressable accessibilityRole="button" accessibilityLabel="Enviar comentário" onPress={sendComment} style={[styles.sendButton, detailStyles.sendButton]}><MaterialCommunityIcons name="send" size={19} color="#FFFFFF" /></SoftPressable></View>

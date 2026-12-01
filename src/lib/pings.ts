@@ -29,6 +29,8 @@ function requireSupabase() {
 
 export async function loadPings(): Promise<Ping[]> {
   const client = requireSupabase()
+  const { error: purgeError } = await client.rpc('purge_expired_unvalidated_pings')
+  if (purgeError && purgeError.code !== 'PGRST202' && purgeError.code !== '42883') throw purgeError
   const [pings, counts, comments, myVotes, authoredPings] = await Promise.all([
     client.from('pings').select('id,category,incident_type,incident_label,title,description,latitude,longitude,area_geometry,color,status,created_at,last_reported_at,expires_at,report_count,validation_participants,validation_support,validation_challenges').order('created_at', { ascending: false }).limit(300),
     client.from('ping_vote_counts').select('ping_id,confirmations,challenges'),
@@ -125,7 +127,7 @@ export async function deletePing(pingId: string) {
   const client = requireSupabase()
   const { data, error } = await client.from('pings').delete().eq('id', pingId).select('id').maybeSingle()
   if (error) throw error
-  if (!data) throw new Error('Não foi possível excluir este ping. Somente quem criou pode removê-lo.')
+  if (!data) throw new Error('Não foi possível excluir este ping. Somente quem criou ou uma conta administradora pode removê-lo.')
 }
 
 export async function castVote(pingId: string, vote: 'up' | 'down' | undefined) {

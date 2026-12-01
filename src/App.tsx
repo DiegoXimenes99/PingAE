@@ -426,8 +426,8 @@ export default function App() {
   }
   const deletePing = async (pingId: string) => {
     const ping = pings.find((item) => item.id === pingId)
-    if (!ping?.isMine) {
-      reportAppError('Excluir ping', new Error('Somente quem criou este ping pode excluí-lo.'))
+    if (!ping || (!ping.isMine && role !== 'admin')) {
+      reportAppError('Excluir ping', new Error('Somente quem criou este ping ou uma conta administradora pode excluí-lo.'))
       return
     }
     setConfirmation({
