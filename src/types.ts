@@ -45,7 +45,7 @@ export interface Ping {
   validationSupport: number
   validationChallenges: number
   lastReportedAt: string
-  expiresAt: string
+  expiresAt: string | null
   needsConfirmation: boolean
   createdAt?: string
 }

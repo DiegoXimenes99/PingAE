@@ -67,8 +67,8 @@ export async function loadPings(): Promise<Ping[]> {
 
   return (pings.data ?? []).map((row) => {
     const count = countById.get(row.id) ?? { up: 0, down: 0 }
-    const expired = new Date(row.expires_at).getTime() <= Date.now()
-    const needsConfirmation = isPersistentIncident(row.incident_type) && !expired && Date.now() - new Date(row.last_reported_at).getTime() >= 7 * 24 * 60 * 60 * 1000
+    const expired = row.expires_at !== null && new Date(row.expires_at).getTime() <= Date.now()
+    const needsConfirmation = (row.category === 'dangerous_place' || isPersistentIncident(row.incident_type)) && !expired && Date.now() - new Date(row.last_reported_at).getTime() >= 7 * 24 * 60 * 60 * 1000
     return {
       id: row.id, category: categoryFromDb[row.category], incidentType: row.incident_type, incidentLabel: row.incident_label, color: row.color ?? DEFAULT_PING_COLOR, title: row.title, description: row.description,
       neighborhood: 'Ocorrência', place: row.area_geometry ? `Área marcada · ${row.latitude.toFixed(3)}, ${row.longitude.toFixed(3)}` : `Local marcado · ${row.latitude.toFixed(3)}, ${row.longitude.toFixed(3)}`,
@@ -120,7 +120,7 @@ export async function submitPingReport(input: { category: PingCategory; incident
   if (error) throw error
   const result = Array.isArray(data) ? data[0] : data
   if (!result?.ping_id) throw new Error('O Supabase não retornou o identificador do ping salvo.')
-  return { id: result.ping_id as string, grouped: Boolean(result.grouped), expiresAt: result.expires_at as string }
+  return { id: result.ping_id as string, grouped: Boolean(result.grouped), expiresAt: result.expires_at as string | null }
 }
 
 export async function deletePing(pingId: string) {

@@ -19,9 +19,9 @@
 
 ## Sobre o projeto
 
-O PingAE organiza relatos geolocalizados em um mapa. As pessoas podem consultar ocorrências, publicar informações, comentar e confirmar ou contestar relatos. Os pings ficam associados a uma região e têm prazos de validade conforme o tipo de ocorrência.
+O PingAE organiza relatos geolocalizados em um mapa. As pessoas podem consultar ocorrências, publicar informações, comentar e confirmar ou contestar relatos. Os pings ficam associados a uma região e, conforme a categoria, podem ter prazo de validade ou permanecer ativos até novos relatos e confirmações.
 
-O status é calculado a partir da participação da comunidade. Ele ajuda a entender os sinais disponíveis, mas não é uma verificação oficial do acontecimento.
+O status é calculado a partir da participação da comunidade. Em geral, são necessários pelo menos 3 participantes e 70% de concordância. Para a categoria **Local perigoso**, o critério é mais rigoroso: pelo menos 5 participantes e 75% de concordância. O ping não expira automaticamente; novos relatos e confirmações ajudam a manter a informação atualizada. Esses sinais não são uma verificação oficial do acontecimento.
 
 ## O que dá para fazer
 
@@ -80,7 +80,7 @@ npm run preview
 
 ## Configurar o banco
 
-O esquema e as funções estão em [`supabase/setup_ping_rj.sql`](supabase/setup_ping_rj.sql). Em um projeto Supabase vazio, execute o arquivo completo uma vez no SQL Editor. Se o banco já recebeu partes da configuração, aplique somente as etapas que faltam e respeite as dependências descritas no próprio arquivo e neste README.
+O esquema e as funções estão em [`supabase/setup_ping_rj.sql`](supabase/setup_ping_rj.sql). Em um projeto Supabase vazio, execute o arquivo completo uma vez no SQL Editor. Para atualizar um banco já configurado com a regra especial de Local perigoso, execute uma vez [`supabase/upgrade_dangerous_place_validation.sql`](supabase/upgrade_dangerous_place_validation.sql).
 
 O banco usa autenticação, tabelas relacionais, funções SQL, gatilhos e políticas RLS. A interface usa a chave **publishable**; nunca inclua uma chave `secret` ou `service_role` em arquivos `VITE_*`, no aplicativo mobile ou no repositório.
 

@@ -712,7 +712,7 @@ set report_count = (select count(*)::integer from public.ping_reports r where r.
     last_reported_at = coalesce((select max(r.created_at) from public.ping_reports r where r.ping_id = p.id), p.created_at);
 
 alter table public.pings alter column last_reported_at set not null;
-alter table public.pings alter column expires_at set not null;
+alter table public.pings alter column expires_at drop not null;
 alter table public.pings drop constraint if exists pings_incident_type_valid;
 alter table public.pings add constraint pings_incident_type_valid check (
   (category::text = 'traffic' and incident_type in ('traffic_general', 'traffic_accident', 'traffic_closure', 'traffic_pothole'))
@@ -894,7 +894,7 @@ declare v_user_id uuid := (select auth.uid());
 begin
   if v_user_id is null then raise exception 'Authentication required'; end if;
   if p_value not in (-1, 0, 1) then raise exception 'Vote value must be -1, 0, or 1'; end if;
-  if not exists (select 1 from public.pings p where p.id = p_ping_id and p.expires_at > now()) then
+  if not exists (select 1 from public.pings p where p.id = p_ping_id and (p.expires_at is null or p.expires_at > now())) then
     raise exception 'This event has expired and no longer accepts votes';
   end if;
   if p_value = 0 then
@@ -955,7 +955,7 @@ begin
   from public.pings p
   where p.category = p_category
     and p.incident_type = p_event_type
-    and p.expires_at > now()
+    and (p.expires_at is null or p.expires_at > now())
     and p.last_reported_at >= now() - v_window
     and not exists (select 1 from public.ping_reports r where r.ping_id = p.id and r.reporter_id = v_user_id)
     and 6371000 * 2 * asin(least(1::double precision, sqrt(
@@ -1013,7 +1013,7 @@ begin
       where p.id = p_existing_ping_id
         and p.category = p_category
         and p.incident_type = p_event_type
-        and p.expires_at > now()
+        and (p.expires_at is null or p.expires_at > now())
         and p.last_reported_at >= now() - public.ping_group_window(p.category::text, p.incident_type)
         and not exists (select 1 from public.ping_reports r where r.ping_id = p.id and r.reporter_id = v_user_id)
         and 6371000 * 2 * asin(least(1::double precision, sqrt(
@@ -1155,9 +1155,9 @@ begin
     'reputation', coalesce((select sum(re.delta) from public.reputation_events re where re.user_id = v_user_id), 0),
     'pings', jsonb_build_object(
       'total', (select count(*) from public.pings p where p.author_id = v_user_id),
-      'verified', (select count(*) from public.pings p where p.author_id = v_user_id and p.expires_at > now() and p.status = 'verified'::public.ping_status),
-      'disputed', (select count(*) from public.pings p where p.author_id = v_user_id and p.expires_at > now() and p.status = 'disputed'::public.ping_status),
-      'pending', (select count(*) from public.pings p where p.author_id = v_user_id and p.expires_at > now() and p.status = 'pending'::public.ping_status),
+      'verified', (select count(*) from public.pings p where p.author_id = v_user_id and (p.expires_at is null or p.expires_at > now()) and p.status = 'verified'::public.ping_status),
+      'disputed', (select count(*) from public.pings p where p.author_id = v_user_id and (p.expires_at is null or p.expires_at > now()) and p.status = 'disputed'::public.ping_status),
+      'pending', (select count(*) from public.pings p where p.author_id = v_user_id and (p.expires_at is null or p.expires_at > now()) and p.status = 'pending'::public.ping_status),
       'expired', (select count(*) from public.pings p where p.author_id = v_user_id and p.expires_at <= now()),
       'items', coalesce((
         select jsonb_agg(jsonb_build_object(
@@ -1267,13 +1267,14 @@ set search_path = ''
 as $$
 declare
   v_author_id uuid;
+  v_category text;
   v_override public.ping_status;
   v_support integer := 0;
   v_challenges integer := 0;
   v_total integer := 0;
   v_status public.ping_status := 'pending'::public.ping_status;
 begin
-  select p.author_id, p.moderation_status into v_author_id, v_override
+  select p.author_id, p.category::text, p.moderation_status into v_author_id, v_category, v_override
   from public.pings p where p.id = p_ping_id;
   if v_author_id is null then return; end if;
 
@@ -1294,9 +1295,13 @@ begin
   where signal.user_id <> v_author_id;
 
   v_total := v_support + v_challenges;
-  if v_total >= 3 and v_support >= 3 and v_support::numeric / v_total >= 0.70 then
+  if v_category = 'dangerous_place' and v_total >= 5 and v_support::numeric / v_total >= 0.75 then
     v_status := 'verified'::public.ping_status;
-  elsif v_total >= 3 and v_challenges >= 3 and v_challenges::numeric / v_total >= 0.70 then
+  elsif v_category = 'dangerous_place' and v_total >= 5 and v_challenges::numeric / v_total >= 0.75 then
+    v_status := 'disputed'::public.ping_status;
+  elsif v_category <> 'dangerous_place' and v_total >= 3 and v_support >= 3 and v_support::numeric / v_total >= 0.70 then
+    v_status := 'verified'::public.ping_status;
+  elsif v_category <> 'dangerous_place' and v_total >= 3 and v_challenges >= 3 and v_challenges::numeric / v_total >= 0.70 then
     v_status := 'disputed'::public.ping_status;
   end if;
   if v_override is not null then v_status := v_override; end if;
@@ -1467,7 +1472,7 @@ begin
       where p.id = p_existing_ping_id
         and p.category = p_category
         and p.incident_type = p_event_type
-        and p.expires_at > now()
+        and (p.expires_at is null or p.expires_at > now())
         and p.last_reported_at >= now() - public.ping_group_window(p.category::text, p.incident_type)
         and not exists (select 1 from public.ping_reports r where r.ping_id = p.id and r.reporter_id = v_user_id)
         and 6371000 * 2 * asin(least(1::double precision, sqrt(
@@ -1517,6 +1522,7 @@ immutable
 set search_path = ''
 as $$
   select case
+    when p_category = 'dangerous_place' then null
     when public.is_persistent_ping_type(p_event_type) then interval '30 days'
     when p_event_type = 'flooding' then interval '6 hours'
     when p_event_type = 'gunfire' then interval '60 minutes'
@@ -1566,7 +1572,7 @@ revoke all on public.ping_reconfirmations from public, anon, authenticated;
 update public.pings p
 set expires_at = p.last_reported_at + interval '30 days'
 where public.is_persistent_ping_type(p.incident_type)
-  and p.expires_at > now();
+  and (p.expires_at is null or p.expires_at > now());
 
 create or replace function public.confirm_ping_still_exists(p_ping_id uuid)
 returns void
@@ -1591,7 +1597,7 @@ begin
   for update;
   if not found then raise exception 'Ping not found'; end if;
   if not public.is_persistent_ping_type(v_event_type) then raise exception 'This ping does not need a long-term confirmation'; end if;
-  if v_expires_at <= now() then raise exception 'This ping has already moved to history'; end if;
+  if v_expires_at is not null and v_expires_at <= now() then raise exception 'This ping has already moved to history'; end if;
   if v_last_reported_at > now() - interval '7 days' then raise exception 'This ping confirmation is not due'; end if;
 
   select r.last_confirmed_at into v_last_user_confirmation
@@ -1695,7 +1701,7 @@ begin
       where p.id = p_existing_ping_id
         and p.category = p_category
         and p.incident_type = p_event_type
-        and p.expires_at > now()
+        and (p.expires_at is null or p.expires_at > now())
         and p.last_reported_at >= now() - public.ping_group_window(p.category::text, p.incident_type)
         and not exists (select 1 from public.ping_reports r where r.ping_id = p.id and r.reporter_id = v_user_id)
         and 6371000 * 2 * asin(least(1::double precision, sqrt(
@@ -1721,4 +1727,12 @@ end;
 $$;
 revoke all on function public.submit_ping_report(public.ping_category, text, text, text, text, double precision, double precision, jsonb, uuid) from public, anon;
 grant execute on function public.submit_ping_report(public.ping_category, text, text, text, text, double precision, double precision, jsonb, uuid) to authenticated;
+notify pgrst, 'reload schema';
+
+
+-- Etapa 202612010001: validação rigorosa e sem expiração automática para Local perigoso.
+-- Reaplicar esta etapa não altera as demais categorias.
+alter table public.pings alter column expires_at drop not null;
+update public.pings set expires_at = null where category::text = 'dangerous_place' and expires_at > now();
+select public.refresh_ping_validation(id) from public.pings where category::text = 'dangerous_place' and expires_at is null;
 notify pgrst, 'reload schema';

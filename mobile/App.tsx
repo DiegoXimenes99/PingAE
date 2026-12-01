@@ -12,7 +12,7 @@ type Tab = 'map' | 'profile' | 'nearby' | 'history'
 type Ping = {
   id: string; category: string; incident_type: string; incident_label: string; description: string
   latitude: number; longitude: number; area_geometry: { coordinates?: number[][][] } | null
-  color: string; status: string; created_at: string; expires_at: string; last_reported_at: string
+  color: string; status: string; created_at: string; expires_at: string | null; last_reported_at: string
   upvotes: number; downvotes: number; myVote?: number
 }
 type Comment = { id: string; body: string; created_at: string }
@@ -73,6 +73,7 @@ function AppContent() {
   const [tab, setTab] = useState<Tab>('map')
   const [pings, setPings] = useState<Ping[]>([])
   const [selected, setSelected] = useState<Ping | null>(null)
+  const [confirmingSelected, setConfirmingSelected] = useState(false)
   const [comments, setComments] = useState<Comment[]>([])
   const [commentText, setCommentText] = useState('')
   const [region, setRegion] = useState<MapRegion>(rio)
@@ -242,8 +243,8 @@ function AppContent() {
   }
 
   const now = Date.now()
-  const activePings = useMemo(() => pings.filter((ping) => new Date(ping.expires_at).getTime() > now), [pings])
-  const expiredPings = useMemo(() => pings.filter((ping) => new Date(ping.expires_at).getTime() <= now), [pings])
+  const activePings = useMemo(() => pings.filter((ping) => ping.expires_at === null || new Date(ping.expires_at).getTime() > now), [pings])
+  const expiredPings = useMemo(() => pings.filter((ping) => ping.expires_at !== null && new Date(ping.expires_at).getTime() <= now), [pings])
   const visiblePings = useMemo(() => {
     const source = showHistoryOnMap ? pings : activePings
     const query = mapSearch.trim().toLocaleLowerCase('pt-BR')
@@ -286,6 +287,21 @@ function AppContent() {
     }
   }
 
+  async function confirmSelectedStillExists() {
+    if (!supabase || !session || !selected || confirmingSelected) return
+    setConfirmingSelected(true)
+    try {
+      const { error } = await supabase.rpc('confirm_ping_still_exists', { p_ping_id: selected.id })
+      if (error) throw error
+      await refreshPings()
+      setSelected((current) => current?.id === selected.id ? { ...current, last_reported_at: new Date().toISOString() } : current)
+      pushToast({ title: 'Confirmação registrada', body: 'A comunidade confirmou que este local continua sendo considerado perigoso.' })
+    } catch (error) {
+      Alert.alert('Não foi possível confirmar', friendlyError(error))
+    } finally {
+      setConfirmingSelected(false)
+    }
+  }
   async function sendComment() {
     const body = commentText.trim()
     if (!supabase || !session || !selected || !body) return
@@ -298,10 +314,11 @@ function AppContent() {
 
   async function deleteSelectedPing() {
     if (!supabase || !selected || !isAdmin) return
+    const client = supabase
     Alert.alert('Excluir ping?', 'Esta ação remove o ping e os dados associados, inclusive do histórico. Não pode ser desfeita.', [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Excluir', style: 'destructive', onPress: async () => {
-        const { error } = await supabase.from('pings').delete().eq('id', selected.id)
+        const { error } = await client.from('pings').delete().eq('id', selected.id)
         if (error) { Alert.alert('Não foi possível excluir', friendlyError(error)); return }
         setPings((items) => items.filter((item) => item.id !== selected.id))
         setSelected(null)
@@ -403,7 +420,7 @@ function AppContent() {
         {tab === 'map' && <View style={styles.mapWrap}>
           <MapView style={StyleSheet.absoluteFill} customMapStyle={darkMapStyle} initialRegion={region} region={region} onRegionChangeComplete={setRegion} onPress={handleMapPress} showsUserLocation={Boolean(myLocation)} showsMyLocationButton={false} toolbarEnabled={false}>
             {visiblePings.map((ping) => {
-              const expired = new Date(ping.expires_at).getTime() <= now
+              const expired = ping.expires_at !== null && new Date(ping.expires_at).getTime() <= now
               const faded = expired || (ping.status !== 'verified' && ping.myVote !== 1)
               const coords = polygonCoords(ping.area_geometry)
               return <Fragment key={ping.id}>
@@ -454,7 +471,8 @@ function AppContent() {
         <View style={styles.sheetBackdrop}><Pressable style={StyleSheet.absoluteFill} onPress={() => setSelected(null)} /><View style={[styles.detailSheet, { backgroundColor: '#171722' }]}><View style={styles.sheetHandle} /><ScrollView keyboardShouldPersistTaps="handled">
           {selected && <><View style={styles.detailTop}><View style={[styles.detailIcon, { backgroundColor: `${selected.color}20` }]}><MaterialCommunityIcons name="map-marker-alert-outline" size={23} color={selected.color} /></View><View style={styles.detailHeading}><Text style={[styles.eyebrow, detailStyles.eyebrow]}>{categoryLabel(selected.category)} · {selected.incident_label}</Text><Text style={[styles.detailTitle, { color: '#FFFFFF' }]}>{selected.incident_label}</Text></View><SoftPressable onPress={() => setSelected(null)} accessibilityLabel="Fechar ping" style={[styles.detailCloseButton, detailStyles.closeButton]}><MaterialCommunityIcons name="close" size={23} color="#FFFFFF" /></SoftPressable></View>
             {!!selected.description && <Text style={[styles.detailDescription, detailStyles.body]}>{selected.description}</Text>}
-            <View style={[styles.statusCard, detailStyles.statusCard]}><View style={styles.statusHeader}><Text style={[styles.fieldLabel, detailStyles.fieldLabel]}>Validação da comunidade</Text><StatusBadge accent label={selected.status === 'verified' ? 'Confirmado' : new Date(selected.expires_at).getTime() <= Date.now() ? 'Histórico' : 'Em análise'} live={selected.status !== 'verified' && new Date(selected.expires_at).getTime() > Date.now()} /></View><Text style={[styles.statusHint, detailStyles.body]}>Novos relatos e avaliações de contas diferentes ajudam a definir o status. Um voto sozinho não comprova o acontecimento.</Text></View>
+            <View style={[styles.statusCard, detailStyles.statusCard]}><View style={styles.statusHeader}><Text style={[styles.fieldLabel, detailStyles.fieldLabel]}>Validação da comunidade</Text><StatusBadge accent label={selected.status === 'verified' ? 'Confirmado' : selected.expires_at !== null && new Date(selected.expires_at).getTime() <= Date.now() ? 'Histórico' : 'Em análise'} live={selected.status !== 'verified' && (selected.expires_at === null || new Date(selected.expires_at).getTime() > Date.now())} /></View><Text style={[styles.statusHint, detailStyles.body]}>Novos relatos e avaliações de contas diferentes ajudam a definir o status. Um voto sozinho não comprova o acontecimento.{selected.category === 'dangerous_place' ? ' Este ping não expira automaticamente; novos relatos e confirmações mantêm a informação atualizada.' : ''}</Text></View>
+            {selected.category === 'dangerous_place' && Date.now() - new Date(selected.last_reported_at).getTime() >= 7 * 24 * 60 * 60 * 1000 && <SoftPressable accessibilityRole="button" disabled={confirmingSelected} onPress={confirmSelectedStillExists} style={[styles.primaryButton, { marginTop: 10 }]}><MaterialCommunityIcons name="check-circle-outline" size={19} color="#FFFFFF" /><Text style={styles.primaryButtonText}>{confirmingSelected ? 'Registrando...' : 'Confirmar que ainda existe'}</Text></SoftPressable>}
             {isAdmin && <SoftPressable accessibilityRole="button" onPress={deleteSelectedPing} style={[styles.primaryButton, { marginTop: 14, backgroundColor: '#8F352E' }]}><MaterialCommunityIcons name="delete-outline" size={19} color="#FFFFFF" /><Text style={styles.primaryButtonText}>Excluir ping (admin)</Text></SoftPressable>}
             <Text style={[styles.voteTitle, detailStyles.voteTitle]}>Você viu isso por aí?</Text><View style={styles.voteRow}><SoftPressable accessibilityRole="button" accessibilityState={{ selected: selected.myVote === 1 }} onPress={() => vote(selected, 1)} style={[styles.voteButton, styles.upVote, detailStyles.voteButton, selected.myVote === 1 && detailStyles.voteSelected]}><MaterialCommunityIcons name={selected.myVote === 1 ? 'thumb-up' : 'thumb-up-outline'} size={20} color="#FFFFFF" /><Text style={styles.voteButtonText}>Confirmar</Text><CountBadge value={selected.upvotes} /></SoftPressable><SoftPressable accessibilityRole="button" accessibilityState={{ selected: selected.myVote === -1 }} onPress={() => vote(selected, -1)} style={[styles.voteButton, styles.downVote, detailStyles.voteButton, selected.myVote === -1 && detailStyles.voteSelected]}><MaterialCommunityIcons name={selected.myVote === -1 ? 'thumb-down' : 'thumb-down-outline'} size={20} color="#FFFFFF" /><Text style={styles.voteButtonText}>Contestar</Text><CountBadge value={selected.downvotes} /></SoftPressable></View>
             <Text style={[styles.voteTitle, detailStyles.voteTitle]}>Conversa da comunidade</Text>{comments.map((comment) => <View key={comment.id} style={[styles.comment, detailStyles.comment]}><Text style={[styles.commentAuthor, detailStyles.commentAuthor]}>Comunidade · {new Date(comment.created_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</Text><Text style={[styles.commentBody, detailStyles.commentBody]}>{comment.body}</Text></View>)}

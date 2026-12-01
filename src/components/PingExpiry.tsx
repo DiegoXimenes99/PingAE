@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Clock3 } from 'lucide-react'
 
 interface Props {
-  expiresAt: string
+  expiresAt: string | null
   status: string
   needsConfirmation?: boolean
   detail?: boolean
@@ -29,6 +29,10 @@ export default function PingExpiry({ expiresAt, status, needsConfirmation = fals
     const timer = window.setInterval(() => setNow(Date.now()), 15_000)
     return () => window.clearInterval(timer)
   }, [])
+
+  if (!expiresAt) return <span className={`ping-expiry ping-expiry-normal${detail ? ' ping-expiry-detail' : ''}`} title="Este tipo de ping não tem prazo automático; relatos e confirmações ajudam a manter as informações atualizadas.">
+    <Clock3 size={14} aria-hidden="true"/><span>{needsConfirmation ? 'Precisa de confirmação da comunidade' : 'Sem prazo de expiração'}</span>
+  </span>
 
   const remaining = Date.parse(expiresAt) - now
   const expired = status === 'Expirado' || remaining <= 0

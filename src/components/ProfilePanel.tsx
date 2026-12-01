@@ -13,7 +13,7 @@ export interface ProfileSummary {
     disputed: number
     pending: number
     expired?: number
-    items: Array<{ id: string; title: string; category: string; incident_type: string; incident_label: string; status: string; created_at: string; expires_at: string; report_count: number; validation_participants: number; validation_support: number; validation_challenges: number; confirmations: number; challenges: number }>
+    items: Array<{ id: string; title: string; category: string; incident_type: string; incident_label: string; status: string; created_at: string; expires_at: string | null; report_count: number; validation_participants: number; validation_support: number; validation_challenges: number; confirmations: number; challenges: number }>
   }
   community_votes: number
   achievements: Array<{ id: string; title: string; description: string; progress: number; target: number; earned: boolean }>
@@ -90,7 +90,7 @@ export default function ProfilePanel({ summary, notifications, notificationsRead
             return <article className="profile-ping" key={ping.id}>
               <div className="profile-ping-heading"><span>{incidentTypeLabel(ping.incident_type, ping.incident_label)}</span><time>{dateLabel(ping.created_at)}</time></div>
               <div className="profile-ping-foot"><span className={`profile-status status-${ping.status}`}>{statusLabels[ping.status] ?? ping.status}</span><span className="profile-votes"><span><ArrowUp aria-hidden="true"/>{ping.confirmations}</span><span><ArrowDown aria-hidden="true"/>{ping.challenges}</span></span></div>
-              <div className="ping-progress-copy"><strong>{status === 'Confirmado' ? 'Corroborado pela comunidade' : status === 'Contestado' ? 'Contestado pela comunidade' : status === 'Expirado' ? 'Mantido no histórico' : 'Sinais da comunidade em avaliação'}</strong><span>{status === 'Expirado' ? `Sem atualização desde ${dateLabel(ping.expires_at)}` : `${ping.report_count} ${ping.report_count === 1 ? 'relato reunido' : 'relatos reunidos'} · consenso de ${progress.consensus}%`}</span></div>
+              <div className="ping-progress-copy"><strong>{status === 'Confirmado' ? 'Corroborado pela comunidade' : status === 'Contestado' ? 'Contestado pela comunidade' : status === 'Expirado' ? 'Mantido no histórico' : 'Sinais da comunidade em avaliação'}</strong><span>{status === 'Expirado' ? `Sem atualização desde ${dateLabel(ping.expires_at ?? ping.created_at)}` : `${ping.report_count} ${ping.report_count === 1 ? 'relato reunido' : 'relatos reunidos'} · consenso de ${progress.consensus}%`}</span></div>
               <div className="ping-progress-meter" role="progressbar" aria-label={`Sinal atual da avaliação de ${incidentTypeLabel(ping.incident_type, ping.incident_label)}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.value} aria-valuetext={status === 'Confirmado' ? 'Corroborado' : status === 'Contestado' ? 'Contestado' : 'Em avaliação'}><i style={{ width: `${progress.value}%` }}/></div>
               <button type="button" className="profile-delete-ping" onClick={() => onDelete(ping.id)}><Trash2 size={15}/>Excluir este ping</button>
             </article>
