@@ -738,6 +738,7 @@ immutable
 set search_path = ''
 as $$
   select case
+    when p_category = 'dangerous_place' then null
     when p_event_type = 'flooding' then interval '6 hours'
     when p_event_type = 'gunfire' then interval '60 minutes'
     when p_event_type = 'gunfire_noise' then interval '2 hours'
@@ -745,7 +746,6 @@ as $$
     when p_category = 'services' then interval '12 hours'
     when p_category = 'safety' then interval '4 hours'
     when p_category = 'community' then interval '24 hours'
-    when p_category = 'dangerous_place' then interval '30 days'
     when p_category = 'area' then interval '7 days'
     else interval '24 hours'
   end;
@@ -1531,7 +1531,6 @@ as $$
     when p_category = 'services' then interval '12 hours'
     when p_category = 'safety' then interval '4 hours'
     when p_category = 'community' then interval '24 hours'
-    when p_category = 'dangerous_place' then interval '30 days'
     when p_category = 'area' then interval '7 days'
     else interval '24 hours'
   end;

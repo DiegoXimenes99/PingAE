@@ -22,7 +22,6 @@ as $$
     when p_category = 'services' then interval '12 hours'
     when p_category = 'safety' then interval '4 hours'
     when p_category = 'community' then interval '24 hours'
-    when p_category = 'dangerous_place' then interval '30 days'
     when p_category = 'area' then interval '7 days'
     else interval '24 hours'
   end;
@@ -44,7 +43,6 @@ as $$
     when p_category = 'services' then interval '12 hours'
     when p_category = 'safety' then interval '4 hours'
     when p_category = 'community' then interval '24 hours'
-    when p_category = 'dangerous_place' then interval '30 days'
     when p_category = 'area' then interval '7 days'
     else interval '24 hours'
   end;
